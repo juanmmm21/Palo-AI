@@ -128,7 +128,7 @@ followed by a short spoken summary.
 ### The iPhone app
 
 <p align="center">
-  <img src="media/iphone-widgets.png" alt="The app's home, the ask box, quota widgets, the lock screen and the Live Activity in the Dynamic Island" width="820">
+  <img src="media/iphone-widgets.png" alt="The app's home, the ask box, quota widgets, the lock screen and the Live Activity with the plan step and its progress bar in the Dynamic Island" width="820">
 </p>
 
 A SwiftUI app for the owner only, outside the App Store. It has four tabs: today's quota and work,
@@ -146,11 +146,7 @@ listening can be limited to when the laptop is charging.
 ### The call
 
 <p align="center">
-  <img src="media/call-idle.png" alt="The call page before a call: tap to talk" width="230">
-  &nbsp;
-  <img src="media/call-listening.png" alt="The call page while Palo is listening" width="230">
-  &nbsp;
-  <img src="media/call-speaking.png" alt="The call page while Palo is speaking" width="230">
+  <img src="media/call-idle.png" alt="The call tab before a call: a field of glyphs, tap to talk" width="260">
 </p>
 
 A web page, installable on the phone, where you talk to Palo hands-free and can cut it off
@@ -172,18 +168,21 @@ phone, Touch ID on the laptop. More in [docs/voice-and-web.md](docs/voice-and-we
 ### The project panel
 
 <p align="center">
-  <img src="media/panel-projects.png" alt="The project panel: one card per repository with phase, CI and sync state" width="260">
+  <img src="media/panel-chat.png" alt="The panel's home: who answers the chat, Gemini or Claude and with which model, and today's quota" width="200">
   &nbsp;
-  <img src="media/panel-project.png" alt="One project in the panel: Advance button, a field to give Claude a task" width="260">
+  <img src="media/panel-projects.png" alt="The project list: one card per repository with its state, next step and roadmap progress" width="200">
   &nbsp;
-  <img src="media/panel-console.png" alt="Claude's console for a task: each command and its output" width="260">
+  <img src="media/panel-project.png" alt="One project: what it is, the next step and a field to talk to Claude while it works" width="200">
+  &nbsp;
+  <img src="media/panel-console.png" alt="Claude's console for the running task, ideas and the roadmap of the current phase" width="200">
 </p>
 
 A card per project, assembled on request from what is already the source of truth: the vault note,
 the current phase of its `PROGRESS.md`, recent commits, CI and what Palo is doing with it. An
 *Advance* button, a field to give Claude a task or talk to the one already running, Claude's
-console live, the queue, and a form that turns a new idea into a bootstrapped repository. Nothing
-is copied: every action calls the same methods Telegram does.
+console live, the queue, the switch that picks who answers the chat (Gemini or Claude, and with
+which model, the same as the pinned Telegram message), and a form that turns a new idea into a
+bootstrapped repository. Nothing is copied: every action calls the same methods Telegram does.
 
 ## The monitor
 

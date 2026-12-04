@@ -36,11 +36,7 @@ A small web page, served by Palo itself and installable on the phone, where you 
 hands-free and can interrupt it, like the voice mode of a chat app.
 
 <p align="center">
-  <img src="../media/call-idle.png" alt="Before a call" width="220">
-  &nbsp;
-  <img src="../media/call-listening.png" alt="Listening" width="220">
-  &nbsp;
-  <img src="../media/call-speaking.png" alt="Speaking" width="220">
+  <img src="../media/call-idle.png" alt="Before a call" width="240">
 </p>
 
 It is the same Palo: the vault's instructions plus voice-specific rules, the date and time, the
@@ -122,11 +118,13 @@ one pistachio signal colour, hairlines instead of cards, Geist with Instrument S
 ## The project panel
 
 <p align="center">
-  <img src="../media/panel-projects.png" alt="Project cards" width="230">
+  <img src="../media/panel-chat.png" alt="Who answers the chat" width="200">
   &nbsp;
-  <img src="../media/panel-project.png" alt="One project" width="230">
+  <img src="../media/panel-projects.png" alt="Project cards" width="200">
   &nbsp;
-  <img src="../media/panel-console.png" alt="Claude's console for a task" width="230">
+  <img src="../media/panel-project.png" alt="One project" width="200">
+  &nbsp;
+  <img src="../media/panel-console.png" alt="Claude's console for a task" width="200">
 </p>
 
 - **Nothing is copied.** A card is assembled on request from the vault note, the current phase of
