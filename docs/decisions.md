@@ -1,7 +1,7 @@
 # Decisions
 
 Every structural choice in Palo is recorded as an architecture decision record in the private
-repository, with its context, the decision, why, and what it costs. These are the 58 so far, in
+repository, with its context, the decision, why, and what it costs. These are the 61 so far, in
 order, one paragraph each. When a later decision changes an earlier one, it says so, and addenda that
 change an older record are noted under it.
 
@@ -275,3 +275,24 @@ that follow it) is indexed with its date in the same hybrid index, as it happens
 up to three relevant past exchanges, and `recall_conversation` answers "what did I tell you about the
 logo last week?". Each day is also summarised and indexed. The budget was the memory stage's p95 of
 91 ms plus 50 ms.
+
+**0059 · A button to choose who talks (27 Nov 2026).** The general conversation was always Gemini's,
+with Claude as a fallback. A button pinned at the top of the chat, also in the panel and the app, now
+hands it to Claude and back. It is Palo's state, never a model's, so it works even when neither engine
+has quota. Claude chats on a cheaper model, with no file tools, and in a session renewed every six
+answers, because resuming a long session re-reads all of it. Code always goes to a separate project
+session. When the chosen engine runs out of quota the other one answers, and since 1 December the
+chosen one comes back by itself when its window resets.
+
+**0060 · Choosing the model too (27 Nov 2026).** A second row on the same button picks the model of
+each engine from a short, fixed list (three for Claude, four for Gemini), each with a hint of what it
+spends. Every request carries its model, and the Gemini process kept warm between messages is reopened
+when it changes. Project work keeps the CLI's own model: coding on the cheapest one because it was
+picked for chatting would cost quality.
+
+**0061 · A cheap review before main (2 Dec 2026).** Tests only catch what someone tested. When a task
+in a worktree touches at least 8 files or 300 lines, a small, read-only Claude model reads the diff and
+the test results and lists real faults with file and line, or none. The list goes back once to the
+Claude that did the work, which fixes what is real and dismisses the rest in a sentence. The reviewer
+never blocks: if it fails, the tests alone decide, as before. No planner and no parallel workers: each
+would start cold and re-read the repository.
