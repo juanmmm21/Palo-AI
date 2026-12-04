@@ -1,7 +1,7 @@
 # Capabilities
 
 Everything Palo can do is exposed as a tool of its own MCP server, `palo-mcp`, registered in both
-CLIs and reused in process by the calls: 94 tools as of late November 2026. Claude only gets the
+CLIs and reused in process by the calls: 94 tools as of early December 2026. Claude only gets the
 project subset; Gemini and the calls get everything. Three more servers complete the set: a headless
 browser, up-to-date library documentation, and Palo's own OSINT server.
 

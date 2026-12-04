@@ -77,6 +77,10 @@ exchange, and picks an engine:
   near the limit, offers to run it when the window resets, and stops cleanly mid-task.
 - **Gemini**, through Google's Antigravity CLI, for questions, mail, calendar, notes and driving
   the PC. It falls back to Claude and then to the local model when it is down or out of quota.
+  A button pinned at the top of the Telegram chat (also in the panel and the app) hands the
+  conversation to Claude instead, and picks the model of each engine from a short list, each with a
+  hint of what it costs. If the chosen one runs out of quota the other answers, and the chosen one
+  takes over again by itself as soon as its window resets.
 - **The local model** routes, summarises old turns, reads watched pages, checks images, finds
   buttons on a screen, and is the last resort when nothing else answers.
 
@@ -129,8 +133,8 @@ followed by a short spoken summary.
 
 A SwiftUI app for the owner only, outside the App Store. It has four tabs: today's quota and work,
 the project panel, the call, and a monitor redesigned for a phone. Claude's task in progress shows
-as a Live Activity on the lock screen and in the Dynamic Island, saying what Claude is actually
-doing. Palo sends those pushes itself, over HTTP/2 to APNs. Quota widgets and iOS Shortcuts (the
+as a Live Activity on the lock screen and in the Dynamic Island: the step of Claude's plan as the
+headline, a bar for how much of the plan is done, and what it is actually doing. Palo sends those pushes itself, over HTTP/2 to APNs. Quota widgets and iOS Shortcuts (the
 Action button, the share sheet, arriving home) reach the same API.
 
 ### "Hey Palo"
@@ -208,6 +212,7 @@ second, because a monitor should not take GPU from the game it is watching.
 - **Night watch.** Every project in progress is checked between 02:00 and 06:00 with its own toolchain (pytest, ruff, mypy, `go test`, `npm test`) and its last CI run. Claude is woken only for what is red, under a stricter quota gate.
 - **Night research.** An idea tagged for research becomes a technical dossier in the vault by morning, written by Gemini with the project's own decisions and module tree in the brief.
 - **Isolated tasks.** When a checkout has unfinished work, a task runs in a throwaway `git worktree`, now managed by [fleet](https://github.com/juanmmm21/fleet). Green work is rebased and pushed; red work never reaches `main`.
+- **A second pair of eyes.** A big change (8 files or 300 lines) is read by a cheap, read-only reviewer before it is integrated. What it finds goes back once to the Claude that wrote it, which fixes the real faults and dismisses the rest; the tests still decide what reaches `main`.
 - **Production.** Deployed services are checked from outside, failures are confirmed before an alert, and the alert explains what failed.
 - **Mail, sorted.** Unread mail is classed before it is opened, with reply drafts behind a *Send* button.
 - **Looking ahead.** Every 30 minutes the calendar, pending university work and red CI are put side by side. Rules catch the facts; Gemini judges the rest and must cite two facts from different sources.
@@ -221,7 +226,7 @@ second, because a monitor should not take GPU from the game it is watching.
 ## Constraints it was built under
 
 The interesting part is not any single feature but the rules it had to respect, each recorded as an
-architecture decision (58 so far, summarised in [docs/decisions.md](docs/decisions.md)):
+architecture decision (61 so far, summarised in [docs/decisions.md](docs/decisions.md)):
 
 - **Subscriptions, not API keys.** Every model is reached through its official CLI with a personal
   subscription, or locally through Ollama. The one paid exception, the instant call, is opt-in.
@@ -242,15 +247,15 @@ architecture decision (58 so far, summarised in [docs/decisions.md](docs/decisio
 
 ## By the numbers
 
-As of late November 2026, six weeks after the first commit:
+As of early December 2026, seven weeks after the first commit:
 
-- **1,397 commits** in the private repository, from the first one on 14 October 2026.
-- **About 71,000 lines of Python** in the assistant, 8,300 of HTML, CSS and JavaScript for the web
-  and 5,000 of Swift for the iPhone app and the Mac's menu-bar app, plus palo-node in Go.
-- **5,477 tests** in 65,000 lines, run with mypy `--strict` and ruff on every push. The suite never
+- **1,448 commits** in the private repository, from the first one on 14 October 2026.
+- **About 76,000 lines of Python** in the assistant, 8,400 of HTML, CSS and JavaScript for the web
+  and 5,100 of Swift for the iPhone app and the Mac's menu-bar app, plus palo-node in Go.
+- **5,608 tests** in 66,000 lines, run with mypy `--strict` and ruff on every push. The suite never
   touches the network or a real CLI: fake `claude` and `agy` executables replay recorded output.
 - **94 MCP tools**, used by Claude, Gemini and both kinds of call.
-- **58 architecture decision records.**
+- **61 architecture decision records.**
 
 ## Documentation
 
@@ -260,7 +265,7 @@ As of late November 2026, six weeks after the first commit:
 - **[Memory](docs/memory.md)** — the Obsidian vault, automatic memory, hybrid recall and the graph
 - **[Voice and web](docs/voice-and-web.md)** — voice notes, "Hey Palo", the iPhone app, the calls, the panel, the Mini App, the monitor, device sessions
 - **[Security](docs/security.md)** — what Palo exposes, what it watches and what it never lets a model do
-- **[Decisions](docs/decisions.md)** — the 58 architecture decisions, one paragraph each
+- **[Decisions](docs/decisions.md)** — the 61 architecture decisions, one paragraph each
 
 ---
 
